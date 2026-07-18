@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RestaurantPro</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- LOGIN PAGE -->
+
+    <div class="login-container" id="loginPage">
+
+        <div class="login-box">
+
+            <h1>RestaurantPro</h1>
+
+            <p>Restaurant Order & Table Management</p>
+
+            <input type="text"
+                   id="username"
+                   placeholder="Create Username">
+
+            <input type="password"
+                   id="password"
+                   placeholder="Create Password">
+
+            <button onclick="registerUser()">
+                Create Account
+            </button>
+
+            <button onclick="login()">
+                Login
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- DASHBOARD -->
+
+    <div class="dashboard hidden" id="dashboard">
+
+        <!-- SIDEBAR -->
+
+        <div class="sidebar">
+
+            <h2>RestaurantPro</h2>
+
+            <button onclick="showSection('menuSection')">
+                Add Menu
+            </button>
+
+            <button onclick="showSection('tableSection')">
+                Add Table
+            </button>
+
+            <button onclick="showSection('orderSection')">
+                Take Order
+            </button>
+
+            <button onclick="showSection('billSection')">
+                Generate Bill
+            </button>
+
+            <button onclick="showSection('salesSection')">
+                Daily Sales
+            </button>
+
+            <button onclick="logout()">
+                Logout
+            </button>
+
+        </div>
+
+
+
+        <!-- MAIN CONTENT -->
+
+        <div class="main-content">
+
+            <!-- MENU SECTION -->
+
+            <div class="card section"
+                 id="menuSection">
+
+                <h2>Add Menu Item</h2>
+
+                <input type="number"
+                       id="itemId"
+                       placeholder="Item ID">
+
+                <input type="text"
+                       id="itemName"
+                       placeholder="Item Name">
+
+                <input type="text"
+                       id="itemCategory"
+                       placeholder="Category">
+
+                <input type="number"
+                       id="itemPrice"
+                       placeholder="Price">
+
+                <button onclick="addMenuItem()">
+                    Add Item
+                </button>
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="menuTableBody"></tbody>
+
+                </table>
+
+            </div>
+
+
+
+            <!-- TABLE SECTION -->
+
+            <div class="card section hidden"
+                 id="tableSection">
+
+                <h2>Add Table</h2>
+
+                <input type="number"
+                       id="tableNo"
+                       placeholder="Table Number">
+
+                <input type="number"
+                       id="capacity"
+                       placeholder="Capacity">
+
+                <button onclick="addTable()">
+                    Add Table
+                </button>
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Table No</th>
+                            <th>Capacity</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tableBody"></tbody>
+
+                </table>
+
+            </div>
+
+
+
+            <!-- ORDER SECTION -->
+
+            <div class="card section hidden"
+                 id="orderSection">
+
+                <h2>Take Order</h2>
+
+                <input type="number"
+                       id="orderId"
+                       placeholder="Order ID">
+
+                <input type="number"
+                       id="orderTable"
+                       placeholder="Table Number">
+
+                <input type="number"
+                       id="orderItemId"
+                       placeholder="Menu Item ID">
+
+                <input type="number"
+                       id="quantity"
+                       placeholder="Quantity">
+
+                <button onclick="takeOrder()">
+                    Place Order
+                </button>
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Table</th>
+                            <th>Item</th>
+                            <th>Qty</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="orderBody"></tbody>
+
+                </table>
+
+            </div>
+
+
+
+            <!-- BILL SECTION -->
+
+            <div class="card section hidden"
+                 id="billSection">
+
+                <h2>Generate Bill</h2>
+
+                <input type="number"
+                       id="billOrderId"
+                       placeholder="Order ID">
+
+                <button onclick="generateBill()">
+                    Generate Bill
+                </button>
+
+                <div id="billOutput"></div>
+
+            </div>
+
+
+
+            <!-- DAILY SALES SECTION -->
+
+            <div class="card section hidden"
+                 id="salesSection">
+
+                <h2>Daily Sales</h2>
+
+                <h3>
+                    Total Daily Sales :
+                    ₹ <span id="salesAmount">0</span>
+                </h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
